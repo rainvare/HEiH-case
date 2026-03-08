@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HEiH — Caso de Estudio · Indira Réquiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0e0b08;
+    --parchment: #f5f0e8;
+    --gold: #c9a84c;
+    --gold-light: #e8d5a3;
+    --chocolate: #3b1f0e;
+    --cacao: #6b3d1e;
+    --cream: #faf7f2;
+    --muted: #8a7a6a;
+    --border: rgba(201,168,76,0.25);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ink);
+    color: var(--parchment);
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-texture {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 30% 50%, rgba(59,31,14,0.7) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 80% at 80% 30%, rgba(107,61,30,0.3) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-noise {
+    position: absolute;
+    inset: 0;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  .hero-left {
+    padding: 160px 60px 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: 200;
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.2s forwards;
+  }
+
+  .hero-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(80px, 12vw, 160px);
+    font-weight: 300;
+    line-height: 0.85;
+    letter-spacing: -0.02em;
+    color: var(--parchment);
+    opacity: 0;
+    animation: fadeUp 1s ease 0.4s forwards;
+  }
+
+  .hero-logo span {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .hero-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-style: italic;
+    color: var(--gold-light);
+    margin-top: 24px;
+    line-height: 1.6;
+    max-width: 380px;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.6s forwards;
+  }
+
+  .hero-divider {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    margin: 36px 0;
+    opacity: 0;
+    animation: expandLine 1s ease 0.8s forwards;
+  }
+
+  .hero-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    max-width: 380px;
+    opacity: 0;
+    animation: fadeUp 1s ease 1s forwards;
+  }
+
+  .meta-item label {
+    font-size: 9px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .meta-item p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    color: var(--parchment);
+    line-height: 1.4;
+  }
+
+
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 24px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to bottom, rgba(14,11,8,0.9) 0%, transparent 100%);
+    backdrop-filter: blur(4px);
+  }
+
+  .nav-brand {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 120px 0;
+    position: relative;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 60px;
+  }
+
+  .section-label {
+    font-size: 9px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 60px);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--parchment);
+    margin-bottom: 40px;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  /* ── OVERVIEW ── */
+  #overview {
+    background: var(--cream);
+    color: var(--ink);
+  }
+
+  #overview .section-title { color: var(--ink); }
+  #overview .section-label { color: var(--cacao); }
+
+  .overview-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .overview-body p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    line-height: 1.75;
+    color: #2a1a0e;
+    margin-bottom: 24px;
+  }
+
+  .overview-sidebar {
+    border-left: 1px solid rgba(107,61,30,0.2);
+    padding-left: 40px;
+  }
+
+  .sidebar-block {
+    margin-bottom: 40px;
+  }
+
+  .sidebar-block label {
+    font-size: 9px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--cacao);
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  .sidebar-block p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .tag {
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border: 1px solid rgba(107,61,30,0.3);
+    color: var(--cacao);
+    background: transparent;
+  }
+
+  /* ── CHALLENGE ── */
+  #challenge {
+    background: var(--chocolate);
+  }
+
+  .challenge-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .challenge-text p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    line-height: 1.8;
+    color: rgba(245,240,232,0.85);
+    margin-bottom: 20px;
+  }
+
+  .quote-block {
+    border-left: 2px solid var(--gold);
+    padding: 24px 32px;
+    margin: 40px 0;
+  }
+
+  .quote-block p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-style: italic;
+    color: var(--gold-light);
+    line-height: 1.6;
+  }
+
+  .constraints-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.15);
+  }
+
+  .constraint-item {
+    background: rgba(14,11,8,0.4);
+    padding: 32px;
+  }
+
+  .constraint-item .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .constraint-item .label {
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .constraint-item p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    color: rgba(245,240,232,0.7);
+    line-height: 1.5;
+  }
+
+  /* ── PROCESS ── */
+  #process {
+    background: var(--ink);
+  }
+
+  .process-timeline {
+    position: relative;
+    margin-top: 60px;
+  }
+
+  .process-timeline::before {
+    content: '';
+    position: absolute;
+    left: 32px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+
+  .phase {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 40px;
+    margin-bottom: 64px;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: all 0.6s ease;
+  }
+
+  .phase.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .phase-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    font-style: italic;
+    color: var(--gold);
+    text-align: center;
+    padding-top: 4px;
+    position: relative;
+  }
+
+  .phase-num::after {
+    content: '';
+    position: absolute;
+    top: 12px;
+    right: -8px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: 1px solid var(--gold);
+    background: var(--ink);
+  }
+
+  .phase-content h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--parchment);
+    margin-bottom: 12px;
+  }
+
+  .phase-content .dates {
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .phase-content p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    line-height: 1.75;
+    color: rgba(245,240,232,0.75);
+    margin-bottom: 16px;
+  }
+
+  .deliverables {
+    margin-top: 16px;
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+  }
+
+  .deliverables label {
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 12px;
+  }
+
+  .deliverables ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .deliverables ul li {
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    color: rgba(245,240,232,0.6);
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .deliverables ul li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+  }
+
+  /* ── ARTIFACTS ── */
+  #artifacts {
+    background: #0a0705;
+  }
+
+  .artifact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    margin-top: 60px;
+  }
+
+  .artifact-card {
+    background: var(--ink);
+    padding: 40px 32px;
+    transition: background 0.3s;
+    cursor: pointer;
+  }
+
+  .artifact-card:hover {
+    background: rgba(59,31,14,0.6);
+  }
+
+  .artifact-icon {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+  }
+
+  .artifact-icon svg {
+    width: 20px;
+    height: 20px;
+    stroke: var(--gold);
+    fill: none;
+    stroke-width: 1.5;
+  }
+
+  .artifact-type {
+    font-size: 9px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .artifact-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--parchment);
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+
+  .artifact-card p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    line-height: 1.65;
+    color: rgba(245,240,232,0.55);
+  }
+
+  .artifact-detail {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  .artifact-detail ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .artifact-detail ul li {
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: rgba(245,240,232,0.4);
+    padding-left: 14px;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .artifact-detail ul li::before {
+    content: '·';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+  }
+
+  /* ── OUTCOMES ── */
+  #outcomes {
+    background: var(--cream);
+    color: var(--ink);
+  }
+
+  #outcomes .section-title { color: var(--ink); }
+  #outcomes .section-label { color: var(--cacao); }
+
+  .outcomes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    margin-top: 60px;
+  }
+
+  .outcome-item {
+    border-top: 1px solid rgba(107,61,30,0.2);
+    padding-top: 32px;
+  }
+
+  .outcome-item .big-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 64px;
+    font-weight: 300;
+    color: var(--cacao);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .outcome-item .big-num span {
+    font-size: 32px;
+    color: var(--gold);
+  }
+
+  .outcome-item h4 {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--cacao);
+    margin-bottom: 12px;
+  }
+
+  .outcome-item p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    line-height: 1.65;
+    color: #4a3020;
+  }
+
+  .learnings {
+    margin-top: 80px;
+    padding: 60px;
+    background: var(--chocolate);
+    color: var(--parchment);
+  }
+
+  .learnings h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 300;
+    margin-bottom: 40px;
+    color: var(--gold-light);
+  }
+
+  .learnings-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  .learning-item {
+    padding-left: 24px;
+    border-left: 2px solid rgba(201,168,76,0.3);
+  }
+
+  .learning-item h4 {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+
+  .learning-item p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    line-height: 1.7;
+    color: rgba(245,240,232,0.8);
+  }
+
+  /* ── SKILLS ── */
+  #skills-section {
+    background: var(--ink);
+  }
+
+  .skills-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+    margin-top: 60px;
+  }
+
+  .skill-group {
+    margin-bottom: 48px;
+  }
+
+  .skill-group label {
+    font-size: 9px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 16px;
+  }
+
+  .skill-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .skill-bar-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .skill-bar-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    color: var(--parchment);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .skill-bar-label span {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .skill-bar-track {
+    height: 2px;
+    background: rgba(201,168,76,0.15);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .skill-bar-fill {
+    height: 100%;
+    background: linear-gradient(to right, var(--gold), var(--gold-light));
+    width: 0;
+    transition: width 1.2s ease;
+  }
+
+  .skills-right p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    line-height: 1.8;
+    color: rgba(245,240,232,0.75);
+    margin-bottom: 24px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--chocolate);
+    padding: 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border);
+  }
+
+  .footer-left {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    color: rgba(245,240,232,0.5);
+    line-height: 1.8;
+  }
+
+  .footer-left strong {
+    color: var(--gold);
+    font-weight: 400;
+    display: block;
+    font-size: 18px;
+    margin-bottom: 4px;
+  }
+
+  .back-link {
+    font-size: 9px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 2px;
+    transition: border-color 0.3s;
+  }
+
+  .back-link:hover {
+    border-color: var(--gold);
+  }
+
+
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes expandLine {
+    from { opacity: 0; width: 0; }
+    to { opacity: 1; width: 60px; }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    .container { padding: 0 24px; }
+    section { padding: 80px 0; }
+    .overview-grid,
+    .challenge-layout,
+    .skills-layout,
+    .learnings-grid { grid-template-columns: 1fr; gap: 40px; }
+    .artifact-grid,
+    .outcomes-grid { grid-template-columns: 1fr; }
+    .hero-left { padding: 120px 24px 60px; }
+    footer { flex-direction: column; gap: 24px; text-align: center; }
+
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">Indira Réquiz · Portfolio</a>
+  <ul class="nav-links">
+    <li><a href="#overview">Contexto</a></li>
+    <li><a href="#challenge">Desafío</a></li>
+    <li><a href="#process">Proceso</a></li>
+    <li><a href="#artifacts">Artefactos</a></li>
+    <li><a href="#outcomes">Resultados</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-texture"></div>
+  <div class="hero-noise"></div>
+
+  <div class="hero-left">
+    <p class="hero-eyebrow">Caso de estudio · Product & Brand Launch</p>
+    <h1 class="hero-logo">HE<span>i</span>H</h1>
+    <p class="hero-tagline">Construcción de marca y lanzamiento internacional de chocolate premium venezolano en el Salón du Chocolat, París 2017.</p>
+    <div class="hero-divider"></div>
+    <div class="hero-meta">
+      <div class="meta-item">
+        <label>Rol</label>
+        <p>CMO · Coordinadora de Operaciones</p>
+      </div>
+      <div class="meta-item">
+        <label>Contexto</label>
+        <p>Marca de chocolate premium · Venezuela</p>
+      </div>
+      <div class="meta-item">
+        <label>Período</label>
+        <p>2017</p>
+      </div>
+      <div class="meta-item">
+        <label>Evento</label>
+        <p>Salón du Chocolat · París</p>
+      </div>
+    </div>
+  </div>
+
+
+</section>
+
+<!-- OVERVIEW -->
+<section id="overview">
+  <div class="container">
+    <p class="section-label">01 · Contexto</p>
+    <h2 class="section-title">Una marca construida<br><em>desde el origen</em></h2>
+
+    <div class="overview-grid">
+      <div class="overview-body">
+        <p>HEiH nació como una propuesta de chocolate premium venezolano para el mercado internacional gourmet. El producto: coberturas de cacao de origen único —Chuao, Carúpano Pintao, y otras variedades criollas— fabricadas con maestros chocolateros suizos sobre materia prima venezolana de clase mundial.</p>
+        <p>El objetivo central era establecer a HEiH como marca en el circuito internacional del chocolate de alta gama, comenzando con el evento más relevante del sector: el Salón du Chocolat de París, referencia global para chocolatiers, pastry chefs y compradores especializados.</p>
+        <p>Mi rol combinó la dirección de comunicaciones con la coordinación operativa del proyecto completo: desde la identidad visual hasta la fabricación del stand, la gestión de proveedores y la producción del material de sampling para el evento.</p>
+      </div>
+
+      <div class="overview-sidebar">
+        <div class="sidebar-block">
+          <label>Producto</label>
+          <p>Cobertura de chocolate oscuro 70% y 100% · Cacao venezolano de origen único · Fabricación suiza</p>
+        </div>
+        <div class="sidebar-block">
+          <label>Mercado objetivo</label>
+          <p>Pastry chefs · Chocolatiers · Distribuidores gourmet · Compradores internacionales</p>
+        </div>
+        <div class="sidebar-block">
+          <label>Propuesta de valor</label>
+          <p>Trazabilidad total del origen · Genética criolla auténtica · Venezuela como terroir de excelencia</p>
+        </div>
+        <div class="sidebar-block">
+          <label>Capacidades aplicadas</label>
+          <div class="tag-list">
+            <span class="tag">Brand Strategy</span>
+            <span class="tag">Project Management</span>
+            <span class="tag">Vendor Management</span>
+            <span class="tag">Event Operations</span>
+            <span class="tag">UX Packaging</span>
+            <span class="tag">Stakeholder Mgmt</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHALLENGE -->
+<section id="challenge">
+  <div class="container">
+    <p class="section-label" style="color:var(--gold)">02 · El desafío</p>
+    <h2 class="section-title">Posicionar Venezuela<br><em>como excelencia</em></h2>
+
+    <div class="challenge-layout">
+      <div class="challenge-text">
+        <p>El reto no era solo diseñar una marca bonita. Era construir desde cero una narrativa creíble que convirtiera el origen venezolano —en un contexto de crisis política visible globalmente— en un activo de posicionamiento premium.</p>
+        <p>Simultáneamente, el proyecto requería coordinar una cadena de producción compleja: diseño de packaging e identidad, fabricación del stand en París con proveedores locales (Atelier Caracas como coordinador de manufactura), producción de uniformes para staff, sampling de Choc Shots de 3oz, y gestión de aprovación ejecutiva en tiempo real.</p>
+
+        <div class="quote-block">
+          <p>"Trazabilidad no es una palabra técnica. Es la promesa que le hacemos a quien prueba este chocolate: podés saber exactamente de qué árbol viene."</p>
+        </div>
+
+        <p>Todo esto con un timeline ajustado, decisiones que requerían aprobación de múltiples stakeholders (M. Tamayo, A. Prosperi, Atelier Caracas, el Studio de diseño), y la presión de un evento inamovible en el calendario internacional.</p>
+      </div>
+
+      <div class="constraints-grid">
+        <div class="constraint-item">
+          <div class="num">4</div>
+          <div class="label">Variedades de cacao</div>
+          <p>Identidades visuales diferenciadas para cada origen: packaging, nicho del stand, visual de stand</p>
+        </div>
+        <div class="constraint-item">
+          <div class="num">6</div>
+          <div class="label">Stakeholders activos</div>
+          <p>CMO, CEO, Head of Design, Atelier Caracas, Studio, coordinadora de Operaciones</p>
+        </div>
+        <div class="constraint-item">
+          <div class="num">5</div>
+          <div class="label">Workstreams paralelos</div>
+          <p>Stand · Packaging · Sampling · Outfit staff · Material gráfico agroparia</p>
+        </div>
+        <div class="constraint-item">
+          <div class="num">1</div>
+          <div class="label">Fecha inamovible</div>
+          <p>Salón du Chocolat, París. Sin segunda oportunidad de primera impresión internacional.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="container">
+    <p class="section-label">03 · Proceso</p>
+    <h2 class="section-title">De la conceptualización<br><em>al stand en París</em></h2>
+
+    <div class="process-timeline">
+
+      <div class="phase">
+        <div class="phase-num">fase<br>01</div>
+        <div class="phase-content">
+          <h3>Estrategia de marca y posicionamiento</h3>
+          <p class="dates">Etapa inicial · Brand Foundation</p>
+          <p>Definición del territorio de marca: trazabilidad como eje narrativo central, Venezuela como origen de excelencia genética (cacao criollo), manufactura suiza como garantía de proceso. Construcción del sistema de identidad visual con el Studio de diseño: logo, paleta cromática, tipografía, sistema de labels por variedad de cacao.</p>
+          <p>El concepto de "trazabilidad" operó en dos niveles: como propuesta de valor comercial para el mercado gourmet internacional, y como arquitectura visual del stand (torres de trazabilidad, nichos diferenciados por origen).</p>
+          <div class="deliverables">
+            <label>Entregables</label>
+            <ul>
+              <li>Brand book y sistema de identidad visual</li>
+              <li>4 labels diferenciados por variedad de cacao (100%, 70%, Chuao, Carúpano Pintao)</li>
+              <li>Concepto visual del stand para Salón du Chocolat</li>
+              <li>Narrativa de marca y messaging para mercado internacional</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-num">fase<br>02</div>
+        <div class="phase-content">
+          <h3>Planificación operativa del lanzamiento</h3>
+          <p class="dates">Julio 2017 · Project Planning</p>
+          <p>Construcción del plan operativo completo para el evento: identificación de workstreams, asignación de responsables (Designer, Coordinator, Head of Design, Atelier Caracas), definición de fechas de revisión interna y fechas de entrega, gestión de proveedores externos.</p>
+          <p>Se implementó un sistema de seguimiento semanal (Status Report) con estructura de proyecto: proyecto · status · responsable · fecha revisión interna · fecha entrega · notas · fine tuning. Cada workstream tenía dependencias explícitas documentadas.</p>
+          <div class="deliverables">
+            <label>Entregables</label>
+            <ul>
+              <li>Status Report semanal con 5+ workstreams activos simultáneos</li>
+              <li>Estructura de responsabilidades y fechas de entrega</li>
+              <li>Briefs para proveedores: Atelier Caracas, Studio, fabricante de outfits</li>
+              <li>Coordinación de cotizaciones con Operaciones</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-num">fase<br>03</div>
+        <div class="phase-content">
+          <h3>Iteración de diseño y aprobación ejecutiva</h3>
+          <p class="dates">Agosto 2017 · Design Review</p>
+          <p>Gestión del ciclo de revisión y aprobación del diseño del stand con múltiples stakeholders en simultáneo. Minuta del 2 de agosto documenta la sesión de revisión ejecutiva (M. Tamayo, R. Armas/Atelier Caracas, A. Prosperi) con decisiones específicas sobre: posicionamiento de la palabra "Venezuela", sistema de iluminación (6 paredes, 2 puntos focales c/u, nichos con lámparas de 8 grados), uso de iPads anclados, modulación de la barra de exhibición.</p>
+          <p>Se tomaron decisiones de diseño con implicaciones directas de producción: iluminación de 4 elementos comunicativos clave (logo + torres de trazabilidad + 4 variedades de cacao + barra), ejercicio gráfico de nichos con pincelada cromática inspirada en Carúpano Pintao.</p>
+          <div class="deliverables">
+            <label>Entregables</label>
+            <ul>
+              <li>Minutas de decisión ejecutiva documentadas</li>
+              <li>Plan de iluminación del stand con especificaciones técnicas</li>
+              <li>Sistema modular de intervención de barra in situ</li>
+              <li>Criterios de aceptación para fabricantes del stand oficial del Salón du Chocolat</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-num">fase<br>04</div>
+        <div class="phase-content">
+          <h3>Producción de contenido y material de exhibición</h3>
+          <p class="dates">Agosto 2017 · Production</p>
+          <p>Coordinación de visita de campo con fotógrafo a la Central de Beneficio (infraestructura agroindustrial de origen) para obtención de material gráfico auténtico de los productores. Este material se destinó al brochure take-away del stand y a las estructuras laterales (requerimiento: fotografías de productores, no solo cacao).</p>
+          <p>Coordinación de producción de Choc Shots de 3oz para sampling en el evento: el packaging de sampling derivaba del sistema visual de labels de las 4 variedades, manteniendo coherencia de marca en el punto de contacto.</p>
+          <div class="deliverables">
+            <label>Entregables</label>
+            <ul>
+              <li>Brochure take-away del stand con fotografías de productores</li>
+              <li>Choc Shots 3oz por variedad de cacao (sampling)</li>
+              <li>Material gráfico para estructuras laterales del stand</li>
+              <li>Outfits de staff alineados al look and feel de la marca</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-num">fase<br>05</div>
+        <div class="phase-content">
+          <h3>Ejecución en Salón du Chocolat · París</h3>
+          <p class="dates">Octubre 2017 · Launch</p>
+          <p>Lanzamiento de HEiH en el Salón du Chocolat de París, uno de los eventos de chocolate premium más importantes del mundo. El stand presentó las 4 variedades de cacao venezolano con su sistema de trazabilidad, exhibición de coberturas 70% y 100%, y sampling de Choc Shots para pastry chefs, chocolatiers y compradores internacionales.</p>
+          <p>La presencia en el Salón posicionó a HEiH en el radar del mercado gourmet europeo e internacional, estableciendo relaciones comerciales con distribuidores y validando el posicionamiento premium de cacao venezolano de origen único.</p>
+          <div class="deliverables">
+            <label>Entregables</label>
+            <ul>
+              <li>Stand completo con 6 paredes iluminadas, nichos diferenciados, barra de exhibición</li>
+              <li>Presencia internacional en evento de referencia global</li>
+              <li>Material de ventas y contactos comerciales establecidos</li>
+              <li>Validación del posicionamiento premium de la marca</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ARTIFACTS -->
+<section id="artifacts">
+  <div class="container">
+    <p class="section-label">04 · Artefactos de PM</p>
+    <h2 class="section-title">Documentación<br><em>del proyecto</em></h2>
+
+    <div class="artifact-grid">
+
+      <div class="artifact-card">
+        <div class="artifact-icon">
+          <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </div>
+        <div class="artifact-type">Project Tracking</div>
+        <h3>Status Report Semanal</h3>
+        <p>Seguimiento estructurado de 5+ workstreams activos con responsables, fechas de revisión interna, fechas de entrega y notas de fine tuning.</p>
+        <div class="artifact-detail">
+          <ul>
+            <li>Formatos Agroparia (Designer · Lunes 31/7)</li>
+            <li>Presupuestos impresión (Coordinator · Week 31/7)</li>
+            <li>Producción outfit staff (Coordinator · Lunes 31/7)</li>
+            <li>Modificaciones stand (Atelier Caracas · Viernes 4/8)</li>
+            <li>4 Labels + packaging + Choc Shots (HoD · Martes 15/8)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="artifact-card">
+        <div class="artifact-icon">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        </div>
+        <div class="artifact-type">Decision Log</div>
+        <h3>Minutas de Decisión Ejecutiva</h3>
+        <p>Documentación formal de sesiones de revisión con múltiples stakeholders: decisiones tomadas, comentarios, acciones requeridas y compromisos con fecha.</p>
+        <div class="artifact-detail">
+          <ul>
+            <li>Aprobación de conceptualización visual del stand</li>
+            <li>Decisiones de iluminación (6 paredes · 2 focos cada una)</li>
+            <li>Resolución de conflicto diseño "Venezuela" vs legibilidad</li>
+            <li>Especificaciones técnicas para fabricantes oficiales del Salón</li>
+            <li>Compromisos con fecha máxima por parte de cada proveedor</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="artifact-card">
+        <div class="artifact-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <div class="artifact-type">Vendor Management</div>
+        <h3>Gestión de Proveedores</h3>
+        <p>Coordinación de cadena de producción multi-proveedor: diseño, fabricación de stand, iluminación, outfits, fotografía, sampling.</p>
+        <div class="artifact-detail">
+          <ul>
+            <li>Atelier Caracas — fabricación y montaje del stand</li>
+            <li>Studio — ejercicios de diseño iterativos</li>
+            <li>Fabricantes oficiales del Salón du Chocolat</li>
+            <li>Proveedor de outfits (unidades individuales para el stand)</li>
+            <li>Fotógrafo para visita de campo a Central de Beneficio</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="artifact-card">
+        <div class="artifact-icon">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <div class="artifact-type">Brand Architecture</div>
+        <h3>Sistema Visual de Producto</h3>
+        <p>Arquitectura de identidad completa: 4 variedades de cacao con sistema de labels diferenciado, coherencia visual del punto de venta al stand internacional.</p>
+        <div class="artifact-detail">
+          <ul>
+            <li>Labels para 4 variedades (100%, 70%, Chuao, Carúpano Pintao)</li>
+            <li>Sistema visual de nichos del stand</li>
+            <li>Choc Shots 3oz como sampling de marca</li>
+            <li>Brochure take-away con fotografías de productores</li>
+            <li>Diseño de outfits de staff integrado al look and feel</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="artifact-card">
+        <div class="artifact-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </div>
+        <div class="artifact-type">Stakeholder Communication</div>
+        <h3>Gestión de Aprobaciones</h3>
+        <p>Coordinación de ciclos de revisión y aprobación con stakeholders en diferentes ciudades y zonas horarias mediante reuniones Skype documentadas.</p>
+        <div class="artifact-detail">
+          <ul>
+            <li>M. Tamayo (CEO/decisor principal)</li>
+            <li>A. Prosperi (comentarios transmitidos vía CEO)</li>
+            <li>Head of Design (defensa técnica de decisiones visuales)</li>
+            <li>R. Armas / Atelier Caracas (fabricación y especificaciones)</li>
+            <li>Coordinadora de Operaciones (cotizaciones y follow-up)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="artifact-card">
+        <div class="artifact-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <div class="artifact-type">Go-to-Market</div>
+        <h3>Estrategia de Entrada al Mercado</h3>
+        <p>Selección del Salón du Chocolat como punto de entrada al mercado internacional: validación de producto, construcción de relaciones con distribuidores gourmet y prueba de concepto de posicionamiento premium.</p>
+        <div class="artifact-detail">
+          <ul>
+            <li>Canal: evento internacional de referencia para el sector</li>
+            <li>Audiencia: pastry chefs, chocolatiers, compradores B2B</li>
+            <li>Mecanismo de validación: sampling Choc Shots en stand</li>
+            <li>Narrativa: trazabilidad + origen venezolano + manufactura suiza</li>
+            <li>Material de ventas: brochure take-away + presencia de stand</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- OUTCOMES -->
+<section id="outcomes">
+  <div class="container">
+    <p class="section-label">05 · Resultados</p>
+    <h2 class="section-title">Lo que<br><em>se construyó</em></h2>
+
+    <div class="outcomes-grid">
+      <div class="outcome-item">
+        <div class="big-num">1<span>ra</span></div>
+        <h4>Presencia Internacional</h4>
+        <p>Primer lanzamiento de HEiH en mercado internacional, posicionando cacao venezolano de origen único en el evento de chocolate premium más relevante del mundo.</p>
+      </div>
+      <div class="outcome-item">
+        <div class="big-num">4<span>×</span></div>
+        <h4>Variedades Lanzadas</h4>
+        <p>Sistema de identidad completo para 4 orígenes de cacao, con packaging, labels y presencia en stand diferenciada por variedad.</p>
+      </div>
+      <div class="outcome-item">
+        <div class="big-num">5<span>+</span></div>
+        <h4>Workstreams Coordinados</h4>
+        <p>Gestión simultánea de stand, packaging, sampling, outfits y material gráfico, con múltiples proveedores en distintas ubicaciones.</p>
+      </div>
+    </div>
+
+    <div class="learnings">
+      <h3>Aprendizajes como Product Manager</h3>
+      <div class="learnings-grid">
+        <div class="learning-item">
+          <h4>Decisiones de diseño = decisiones de producto</h4>
+          <p>Cada decisión de diseño en el stand (posición de "Venezuela", iluminación de nichos, altura de la barra) tenía implicaciones directas en la experiencia del comprador y en los costos de producción. La gestión de esas tensiones es el núcleo del rol de PM.</p>
+        </div>
+        <div class="learning-item">
+          <h4>El brief no es el producto final</h4>
+          <p>El ciclo de revisión ejecutiva reveló que los stakeholders tienen información que no aparece en los briefs iniciales. Documentar las razones detrás de cada decisión —no solo la decisión— es lo que permite que un equipo distribuido mantenga coherencia.</p>
+        </div>
+        <div class="learning-item">
+          <h4>La fecha inamovible como herramienta de alineación</h4>
+          <p>El Salón du Chocolat funcionó como constraint externo que obligó a priorizar, decidir y comprometerse. Los proyectos sin fecha inamovible suelen morir en ciclos de revisión. La urgencia real es más valiosa que la urgencia artificial.</p>
+        </div>
+        <div class="learning-item">
+          <h4>La narrativa de marca es una arquitectura de información</h4>
+          <p>"Trazabilidad" como concepto central no era solo un mensaje: era el principio organizador del stand (torres, nichos, fotografías de productores). Una buena propuesta de valor estructura todo lo que la rodea.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS APLICADAS -->
+<section id="skills-section">
+  <div class="container">
+    <p class="section-label">06 · Competencias aplicadas</p>
+    <h2 class="section-title">PM skills<br><em>en contexto real</em></h2>
+
+    <div class="skills-layout">
+      <div>
+        <div class="skill-group">
+          <label>Product & Project Management</label>
+          <div class="skill-bars">
+            <div class="skill-bar-item">
+              <div class="skill-bar-label">Gestión de backlog / workstreams <span>Status Reports semanales</span></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-width="90"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-label">Gestión de stakeholders <span>6 actores simultáneos</span></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-width="85"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-label">Vendor management <span>Cadena multi-proveedor</span></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-width="88"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-label">Documentación de decisiones <span>Minutas ejecutivas</span></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-width="92"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="skill-group">
+          <label>Brand & Go-to-Market</label>
+          <div class="skill-bars">
+            <div class="skill-bar-item">
+              <div class="skill-bar-label">Brand architecture <span>Sistema visual completo</span></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-width="90"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-label">GTM strategy <span>Salón du Chocolat como canal</span></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-width="82"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-label">Evento internacional <span>Stand + sampling + material</span></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-width="87"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="skills-right">
+        <p>HEiH fue un proyecto de producto en el sentido más completo del término: había un usuario (el comprador gourmet internacional), una propuesta de valor (trazabilidad + origen), un canal de lanzamiento (Salón du Chocolat), y un equipo multidisciplinario que necesitaba coordinación y decisión.</p>
+        <p>Mi rol operó en la intersección entre CMO y Project Manager: definía el qué (narrativa de marca, criterios de diseño, experiencia del stand) y coordinaba el cómo (proveedores, fechas, presupuestos, aprobaciones). Esa intersección es exactamente donde trabaja un buen Product Owner.</p>
+        <p>Lo que este proyecto evidencia no es solo capacidad de ejecución, sino la habilidad de mantener la coherencia estratégica bajo presión operativa — y de documentar las decisiones de forma que el equipo pueda tomar acción sin fricción.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">
+    <strong>Indira Valentina Réquiz Molina</strong>
+    Product · Data · AI · Context Engineering<br>
+    Buenos Aires, Argentina
+  </div>
+  <a href="https://rainvare.github.io/portfolio/" class="back-link">← Volver al portfolio</a>
+</footer>
+
+<script>
+  // Animate phases on scroll
+  const phases = document.querySelectorAll('.phase');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 100);
+      }
+    });
+  }, { threshold: 0.15 });
+  phases.forEach(p => observer.observe(p));
+
+  // Animate skill bars on scroll
+  const bars = document.querySelectorAll('.skill-bar-fill');
+  const barObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const width = entry.target.getAttribute('data-width');
+        entry.target.style.width = width + '%';
+      }
+    });
+  }, { threshold: 0.3 });
+  bars.forEach(b => barObserver.observe(b));
+
+  // Subtle parallax on hero
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    const heroLeft = document.querySelector('.hero-left');
+    if (heroLeft && y < window.innerHeight) {
+      heroLeft.style.transform = `translateY(${y * 0.15}px)`;
+    }
+  });
+</script>
+
+</body>
+</html>
